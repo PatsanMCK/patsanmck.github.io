@@ -1,0 +1,1770 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #09090B;
+  --surface: #131118;
+  --surface-2: #1D1726;
+  --plum-deep: #320245;
+  --text: #F4F2F7;
+  --text-muted: #B5AEC2;
+  --hairline: #2B2436;
+  --border-ui: #6E6282;
+  --border-ui-surface: #766A8C;
+  --accent: #C98AF2;
+  --accent-hover: #DDB1FA;
+  --accent-ink: #12061A;
+  --error: #FF8A9E;
+  --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F4F9;
+  --surface: #FFFFFF;
+  --surface-2: #ECE7F3;
+  --plum-deep: #320245;
+  --text: #16111D;
+  --text-muted: #52495E;
+  --hairline: #D7D0E2;
+  --border-ui: #746A84;
+  --border-ui-surface: #746A84;
+  --accent: #572A57;
+  --accent-hover: #320245;
+  --accent-ink: #FFFFFF;
+  --error: #A61B34;
+  --shadow-dialog: 0 24px 56px rgba(22, 17, 29, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  font-family: "Golos Text", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+code,
+kbd {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.85rem;
+}
+
+/* Ensure native [hidden] always wins over component display rules */
+[hidden] {
+  display: none !important;
+}
+
+/* Base interaction affordances (R-39, R-32) */
+a[href],
+button,
+summary,
+select,
+label[for],
+[role="tab"],
+[role="button"] {
+  cursor: pointer;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -120px;
+  z-index: 200;
+  padding: 12px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(1160px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* Broadcast corner bracket identity motif (derived from BSSC aesthetic) */
+.bracketed {
+  position: relative;
+}
+
+.bracketed::before,
+.bracketed::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.bracketed::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.bracketed::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 60px;
+  padding-block: 8px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark-bracket {
+  color: var(--accent);
+}
+
+.wordmark:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.primary-nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.primary-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: color 220ms ease, background-color 220ms ease;
+}
+
+.primary-nav a:hover {
+  color: var(--text);
+  background-color: var(--surface);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.primary-nav a:active {
+  transform: translateY(1px);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-ui);
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: border-color 220ms ease, background-color 220ms ease, transform 100ms ease;
+}
+
+.control-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+}
+
+.control-btn:active {
+  transform: translateY(1px);
+}
+
+.cmd-header-btn {
+  display: none;
+}
+
+.kbd-hint {
+  font-size: 0.74rem;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--hairline);
+}
+
+.theme-btn-text {
+  display: none;
+}
+
+.theme-icon {
+  flex-shrink: 0;
+}
+
+.mobile-nav-panel {
+  border-top: 1px solid var(--hairline);
+  background-color: var(--surface);
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px 14px;
+  gap: 4px;
+}
+
+.mobile-nav-list a,
+.mobile-cmd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 4px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.mobile-cmd-btn {
+  margin-top: 4px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 8px;
+}
+
+.mobile-nav-list a:hover,
+.mobile-cmd-btn:hover {
+  background-color: var(--surface-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 100ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border-ui);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-2);
+  border-color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-ui-surface);
+  border-radius: 4px;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.mini-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+}
+
+.mini-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Hero Section (Asymmetric Broadcast Split)
+   ========================================================================== */
+.hero-section {
+  padding-block: 36px 48px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.hero-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(2.1rem, 8vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.hero-lead {
+  max-width: 58ch;
+  font-size: clamp(1rem, 2.2vw, 1.1875rem);
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.hero-frame-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  max-width: 380px;
+}
+
+.portrait-stage {
+  background-color: var(--plum-deep);
+  border: 1px solid var(--hairline);
+  padding: 10px;
+}
+
+.portrait-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.hero-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-ui-surface);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.hero-telemetry:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+}
+
+.telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.telemetry-label {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.telemetry-value {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-pp {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Section Rhythm & Shared Headings
+   ========================================================================== */
+.section {
+  padding-block: 52px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.section-intro {
+  max-width: 66ch;
+  color: var(--text-muted);
+}
+
+.meta-line {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Flagships Section (SwingID Table + Interactive BSSC Stage)
+   ========================================================================== */
+.flagship-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.flagship-block + .flagship-block {
+  margin-top: 56px;
+  padding-top: 56px;
+  border-top: 1px solid var(--hairline);
+}
+
+.flagship-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.flagship-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.flagship-subtitle {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.flagship-body {
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.flagship-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.flagship-evidence {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 20px;
+  min-width: 0;
+}
+
+.panel-heading {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* SwingID Holdout Table */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 12px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.data-table th,
+.data-table td {
+  padding: 11px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.9rem;
+}
+
+.data-table th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--surface-2);
+}
+
+.data-table td:first-child {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.84rem;
+}
+
+.data-table tr.row-best {
+  background-color: var(--surface-2);
+  font-weight: 600;
+}
+
+.data-table tr.row-best td:first-child {
+  color: var(--accent);
+}
+
+/* Interactive BSSC Broadcast Preview */
+.bssc-desk {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bssc-desk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.transition-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.transition-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bssc-stage {
+  position: relative;
+  min-height: 220px;
+  width: 100%;
+  background-color: #070709;
+  color: #F4F2F7;
+  border: 1px solid var(--border-ui-surface);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.bssc-stage-content {
+  width: 100%;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bssc-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: #C98AF2;
+  border-bottom: 1px solid #2A2433;
+  padding-bottom: 8px;
+}
+
+.bssc-stage-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bssc-stage-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  font-weight: 700;
+  color: #F4F2F7;
+  line-height: 1.25;
+}
+
+.bssc-stage-meta {
+  font-size: 0.84rem;
+  color: #C4BDD0;
+}
+
+.bssc-stage-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  border-top: 1px solid #2A2433;
+  padding-top: 8px;
+}
+
+.bssc-stage-items li {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: #E6E1EE;
+  overflow-wrap: anywhere;
+}
+
+.bssc-wipe-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bssc-blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: #F4F2F7;
+  transform: scaleY(0);
+}
+
+.bssc-blade-top {
+  top: 0;
+  height: 50%;
+  transform-origin: top;
+}
+
+.bssc-blade-bottom {
+  bottom: 0;
+  height: 50%;
+  transform-origin: bottom;
+}
+
+.bssc-wipe-layer.run-shutter .bssc-blade-top {
+  height: 100%;
+  background-color: #16111D;
+  border-left: 3px solid #C98AF2;
+  border-right: 3px solid #C98AF2;
+  animation: bsscShutter 720ms cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+
+.bssc-wipe-layer.run-stinger .bssc-blade-top {
+  background-color: #16111D;
+  border-bottom: 2px solid #C98AF2;
+  animation: bsscStingerTop 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bssc-wipe-layer.run-stinger .bssc-blade-bottom {
+  background-color: #320245;
+  border-top: 2px solid #F4F2F7;
+  animation: bsscStingerBottom 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bsscShutter {
+  0% { transform: translateX(-100%) scaleY(1); }
+  42% { transform: translateX(0%) scaleY(1); }
+  56% { transform: translateX(0%) scaleY(1); }
+  100% { transform: translateX(100%) scaleY(1); }
+}
+
+@keyframes bsscStingerTop {
+  0% { transform: scaleY(0); }
+  40% { transform: scaleY(1); }
+  56% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+
+@keyframes bsscStingerBottom {
+  0% { transform: scaleY(0); }
+  40% { transform: scaleY(1); }
+  56% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+
+.bssc-scene-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bssc-scene-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 8px 10px;
+  text-align: left;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-ui-surface);
+  border-radius: 4px;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.bssc-scene-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+}
+
+.bssc-scene-btn[aria-selected="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.bssc-scene-btn-key {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  opacity: 0.85;
+}
+
+.bssc-scene-btn-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Lumina Live WebGL2 Section
+   ========================================================================== */
+.lumina-section {
+  background-color: var(--surface);
+}
+
+.lumina-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.lumina-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lumina-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.lumina-scene-switch,
+.lumina-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lumina-hint {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.lumina-status {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.lumina-viewport {
+  background-color: #070709;
+  border: 1px solid var(--border-ui-surface);
+  padding: 8px;
+  min-width: 0;
+}
+
+.lumina-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #070709;
+  touch-action: none;
+  cursor: grab;
+}
+
+.lumina-canvas:active {
+  cursor: grabbing;
+}
+
+.lumina-fallback {
+  padding: 24px 16px;
+  color: #F4F2F7;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Project Archive (Filterable Hairline Directory)
+   ========================================================================== */
+.archive-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-ui);
+  border-radius: 4px;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.filter-tab:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+}
+
+.filter-tab[aria-selected="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.search-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.search-field input,
+.cmd-input-wrap input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border-ui);
+  border-radius: 4px;
+}
+
+.search-field input::placeholder,
+.cmd-input-wrap input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-field input:hover,
+.cmd-input-wrap input:hover {
+  border-color: var(--accent);
+}
+
+.archive-count {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.project-directory {
+  border-top: 1px solid var(--hairline);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--hairline);
+  align-items: start;
+}
+
+.project-row-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.project-row-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.project-row-domain {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.project-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.project-row-summary {
+  color: var(--text-muted);
+  max-width: 66ch;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-item {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background-color: var(--surface-2);
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+
+.project-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-state {
+  padding: 32px 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.empty-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.empty-body {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Beat Saber Telemetry Band & Top 5 Plays
+   ========================================================================== */
+.beatsaber-section {
+  background-color: var(--surface);
+}
+
+.beatsaber-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.beatsaber-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sync-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--hairline);
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.sync-banner.is-error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.inline-retry-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-ui-surface);
+  border-radius: 4px;
+}
+
+.inline-retry-btn:hover {
+  border-color: var(--accent);
+}
+
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-item {
+  padding: 18px 16px;
+  background-color: var(--bg);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.metric-item dt {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.metric-item dd {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.top-scores-block {
+  margin-top: 36px;
+}
+
+.top-scores-heading {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.top-scores-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+}
+
+.score-cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  object-fit: cover;
+  background-color: var(--plum-deep);
+  border: 1px solid var(--hairline);
+}
+
+.score-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.score-song {
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.score-artist {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.score-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-pp {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.score-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border-ui-surface);
+  border-radius: 4px;
+  text-decoration: none;
+  justify-self: start;
+}
+
+.score-link:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   Stack Ledger (Typographic Columns)
+   ========================================================================== */
+.stack-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.stack-group {
+  border-top: 2px solid var(--hairline);
+  padding-top: 16px;
+}
+
+.stack-group-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.stack-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-group li {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Special Thanks Band (Supporter Credit)
+   ========================================================================== */
+.thanks-section {
+  background-color: var(--surface);
+  padding-block: 44px;
+}
+
+.thanks-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.thanks-portrait {
+  width: 112px;
+  flex-shrink: 0;
+  padding: 6px;
+}
+
+.thanks-portrait::before,
+.thanks-portrait::after {
+  width: 18px;
+  height: 18px;
+}
+
+.thanks-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.thanks-name {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.thanks-note {
+  max-width: 58ch;
+  font-size: 0.975rem;
+  color: var(--text-muted);
+}
+
+.thanks-ps {
+  max-width: 58ch;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Footer (Minimal Two-Part Contact Band)
+   ========================================================================== */
+.site-footer {
+  padding-block: 48px 56px;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.footer-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-ui);
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.social-links a:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-note {
+  max-width: 58ch;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-signature {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Project Specification Dialog & Command Palette Dialog
+   ========================================================================== */
+.project-dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--border-ui);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-dialog);
+}
+
+.project-dialog::backdrop {
+  background-color: rgba(9, 9, 11, 0.76);
+}
+
+.dialog-shell {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dialog-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dialog-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.dialog-summary {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.dialog-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dialog-subheading {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.dialog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.dialog-list li {
+  color: var(--text-muted);
+}
+
+.dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.dialog-source {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Command Palette Specific */
+.cmd-dialog {
+  width: min(580px, calc(100vw - 24px));
+}
+
+.cmd-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cmd-input-wrap label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cmd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+  border-top: 1px solid var(--hairline);
+  padding-top: 10px;
+}
+
+.cmd-item-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.cmd-item-btn:hover,
+.cmd-item-btn.is-active {
+  background-color: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.cmd-item-group {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cmd-empty,
+.cmd-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Small Breakpoint: >= 480px (show theme text label)
+   ========================================================================== */
+@media (min-width: 480px) {
+  .wordmark {
+    font-size: 0.95rem;
+    gap: 4px;
+  }
+
+  .header-inner {
+    gap: 14px;
+  }
+
+  .header-controls {
+    gap: 8px;
+  }
+
+  .control-btn {
+    padding: 0 12px;
+    font-size: 0.875rem;
+  }
+
+  .theme-btn-text {
+    display: inline;
+  }
+}
+
+/* ==========================================================================
+   Intermediate Band: Tablet & Small Laptop (680px - 1039px)
+   ========================================================================== */
+@media (min-width: 680px) {
+  .container {
+    width: min(1160px, 100% - 48px);
+  }
+
+  .cmd-header-btn {
+    display: inline-flex;
+  }
+
+  .mobile-cmd-btn {
+    display: none;
+  }
+
+  .hero-section {
+    padding-block: 52px 64px;
+  }
+
+  .section {
+    padding-block: 68px;
+  }
+
+  .bssc-scene-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bssc-stage {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .archive-toolbar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .search-field {
+    min-width: 280px;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .score-row {
+    grid-template-columns: 56px minmax(0, 1fr) auto auto;
+    gap: 18px;
+  }
+
+  .score-cover {
+    width: 56px;
+    height: 56px;
+  }
+
+  .stack-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .beatsaber-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .thanks-section {
+    padding-block: 52px;
+  }
+
+  .thanks-card {
+    gap: 28px;
+  }
+
+  .thanks-portrait {
+    width: 132px;
+  }
+}
+
+/* ==========================================================================
+   Wide Desktop Band (>= 1040px)
+   ========================================================================== */
+@media (min-width: 1040px) {
+  .primary-nav {
+    display: flex;
+  }
+
+  .mobile-menu-btn,
+  .mobile-nav-panel {
+    display: none !important;
+  }
+
+  .hero-section {
+    padding-block: 76px 88px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 390px);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero-frame-col {
+    max-width: none;
+  }
+
+  .section {
+    padding-block: 88px;
+  }
+
+  .flagship-swing {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: 44px;
+  }
+
+  .flagship-bssc {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 44px;
+  }
+
+  .lumina-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: 44px;
+  }
+
+  .project-row {
+    grid-template-columns: 230px minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .stack-ledger {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .thanks-section {
+    padding-block: 56px;
+  }
+
+  .footer-inner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

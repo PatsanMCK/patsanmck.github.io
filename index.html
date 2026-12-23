@@ -1,452 +1,533 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>yo, i'm patsanmck</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      /* Local PFP Image */
-      --pfp-image: url("photo_2024-10-15_11-06-17.jpg");
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #ffffff;
-      background-color: #141218;
-      overflow: hidden; /* Full-screen 16:9 lock on 1920x1080 and 2560x1440 */
-    }
-
-    /* Full-screen darkened & blurred PFP background */
-    .bg-backdrop {
-      position: fixed;
-      inset: -5%;
-      background-image: var(--pfp-image);
-      background-size: cover;
-      background-position: center;
-      filter: blur(8px) brightness(0.32) contrast(1.05);
-      z-index: -2;
-      transform: scale(1.05);
-    }
-
-    .bg-vignette {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(87, 42, 87, 0.15) 0%, rgba(0, 0, 0, 0.55) 100%);
-      z-index: -1;
-    }
-
-    /* ==========================================================
-       16:9 DESKTOP STAGE (Scales seamlessly from 1920x1080 to 2560x1440)
-       ========================================================== */
-    .stage {
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4vw;
-    }
-
-    .layout-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: min(86vw, 152vh);
-      gap: 5vw;
-      padding: 3.4vw 4.2vw;
-      background: rgba(20, 18, 24, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(168, 85, 247, 0.22);
-      border-radius: 2.8vw;
-      box-shadow: 
-        0 2vw 4.5vw rgba(0, 0, 0, 0.65),
-        0 0 2.5vw rgba(139, 61, 255, 0.12),
-        inset 0 1px 1px rgba(255, 255, 255, 0.1);
-      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Left Side: PFP Image Box */
-    .pfp-frame {
-      flex-shrink: 0;
-      width: clamp(260px, 28vw, 760px);
-      height: clamp(260px, 28vw, 760px);
-      border-radius: 3.6vw;
-      border: 0.55vw solid #572a57;
-      box-shadow: 
-        0 1.2vw 3vw rgba(0, 0, 0, 0.65),
-        0 0 2vw rgba(168, 85, 247, 0.28);
-      overflow: hidden;
-      background-color: #1f1b24;
-      background-image: var(--pfp-image);
-      background-size: cover;
-      background-position: center;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .pfp-frame:hover {
-      transform: scale(1.025) rotate(-1deg);
-      border-color: #7d3c7d;
-      box-shadow: 
-        0 1.5vw 3.5vw rgba(0, 0, 0, 0.8),
-        0 0 2.8vw rgba(192, 108, 255, 0.45);
-    }
-
-    .pfp-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Right Side: Text, Ranks & Socials */
-    .right-column {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 3vw;
-    }
-
-    .title {
-      font-size: clamp(2.2rem, 3.8vw, 6.2rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-      text-shadow: 0 0.3vw 1.2vw rgba(0, 0, 0, 0.55);
-      white-space: nowrap;
-    }
-
-    /* ScoreSaber Logo + Ranks Row */
-    .ranks-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.6vw;
-      padding: 1.1vw 2.2vw;
-      border-radius: 1.8vw;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      text-decoration: none;
-      color: #ffffff;
-      transition: all 0.25s ease;
-    }
-
-    .ranks-box:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 222, 24, 0.45);
-      transform: translateY(-0.25vw);
-      box-shadow: 0 0.8vw 2vw rgba(0, 0, 0, 0.4), 0 0 1.5vw rgba(255, 222, 24, 0.15);
-    }
-
-    .scoresaber-logo {
-      width: clamp(54px, 4.8vw, 130px);
-      height: clamp(54px, 4.8vw, 130px);
-      object-fit: contain;
-      filter: drop-shadow(0 0.4vw 0.8vw rgba(0, 0, 0, 0.5));
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .ranks-box:hover .scoresaber-logo {
-      transform: scale(1.1) rotate(-6deg);
-    }
-
-    .ranks-list {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.4vw;
-    }
-
-    .rank-item {
-      display: flex;
-      align-items: center;
-      gap: 0.8vw;
-      font-size: clamp(1.7rem, 2.7vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .badge-icon {
-      width: clamp(28px, 2.6vw, 68px);
-      height: clamp(28px, 2.6vw, 68px);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 0.2vw 0.5vw rgba(0, 0, 0, 0.4));
-    }
-
-    /* Social Icons Row */
-    .socials-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2.8vw;
-    }
-
-    .social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .social-btn:hover {
-      transform: translateY(-0.45vw) scale(1.08);
-    }
-
-    /* Telegram Button */
-    .btn-tg {
-      width: clamp(64px, 5.6vw, 150px);
-      height: clamp(64px, 5.6vw, 150px);
-      border-radius: 50%;
-      background: linear-gradient(180deg, #37aee2 0%, #1e96c8 100%);
-      box-shadow: 0 0.6vw 1.6vw rgba(30, 150, 200, 0.45);
-    }
-    .btn-tg:hover {
-      box-shadow: 0 0.9vw 2.2vw rgba(55, 174, 226, 0.7);
-    }
-    .btn-tg svg {
-      width: 52%;
-      height: 52%;
-      transform: translate(-3%, 2%);
-    }
-
-    /* X (Twitter) Button */
-    .btn-x {
-      width: clamp(64px, 5.6vw, 150px);
-      height: clamp(64px, 5.6vw, 150px);
-      border-radius: 1.4vw;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 0.6vw 1.6vw rgba(0, 0, 0, 0.4);
-    }
-    .btn-x:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 0.9vw 2.2vw rgba(255, 255, 255, 0.2);
-    }
-    .btn-x svg {
-      width: 58%;
-      height: 58%;
-    }
-
-    /* YouTube Button */
-    .btn-yt {
-      width: clamp(82px, 7.2vw, 190px);
-      height: clamp(58px, 5.1vw, 135px);
-      border-radius: 1.3vw;
-      background: #ff0000;
-      box-shadow: 0 0.6vw 1.6vw rgba(255, 0, 0, 0.45);
-    }
-    .btn-yt:hover {
-      box-shadow: 0 0.9vw 2.2vw rgba(255, 0, 0, 0.75);
-    }
-    .btn-yt svg {
-      width: 45%;
-      height: 45%;
-    }
-
-    /* ==========================================================
-       MOBILE & PORTRAIT RESPONSIVE FALLBACK
-       ========================================================== */
-    @media (max-width: 900px), (max-aspect-ratio: 1/1) {
-      html, body {
-        overflow-y: auto;
-        height: auto;
-        min-height: 100%;
-      }
-
-      .stage {
-        height: auto;
-        min-height: 100vh;
-        padding: 28px 18px;
-      }
-
-      .layout-container {
-        flex-direction: column;
-        width: 100%;
-        max-width: 440px;
-        gap: 28px;
-        padding: 36px 24px;
-        border-radius: 36px;
-      }
-
-      .pfp-frame {
-        width: 220px;
-        height: 220px;
-        border-radius: 42px;
-        border-width: 7px;
-      }
-
-      .right-column {
-        gap: 26px;
-        width: 100%;
-      }
-
-      .title {
-        font-size: 2.1rem;
-        white-space: normal;
-      }
-
-      .ranks-box {
-        padding: 14px 24px;
-        border-radius: 22px;
-        gap: 18px;
-      }
-
-      .ranks-list {
-        gap: 6px;
-      }
-
-      .rank-item {
-        font-size: 1.75rem;
-        gap: 10px;
-      }
-
-      .socials-row {
-        gap: 20px;
-      }
-
-      .btn-x, .btn-yt {
-        border-radius: 18px;
-      }
-    }
-  </style>
+  <meta name="description" content="patsanmck: Beat Saber, оверлеи BSSC, школьный проект SwingID, терминальный реймарчер Lumina и небольшие эксперименты на Python, C++, TypeScript и C#." />
+  <title>patsanmck: проекты и Beat Saber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261222-4" />
+  <script src="data/projects.js?v=20261222-4" defer></script>
+  <script src="lumina-preview.js?v=20261222-2" defer></script>
+  <script src="app.js?v=20261222-2" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Перейти к содержимому</a>
 
-  <!-- Background Layers -->
-  <div class="bg-backdrop"></div>
-  <div class="bg-vignette"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="patsanmck">
+        <span class="wordmark-bracket" aria-hidden="true">[</span>
+        <span>patsanmck</span>
+        <span class="wordmark-bracket" aria-hidden="true">]</span>
+      </a>
 
-  <!-- Main 16:9 Stage -->
-  <main class="stage">
-    <div class="layout-container">
-      
-      <!-- Left Column: PFP -->
-      <div class="pfp-frame">
-        <img 
-          src="photo_2024-10-15_11-06-17.jpg" 
-          alt="patsanmck avatar" 
-          class="pfp-img"
-          onerror="this.style.display='none'"
+      <nav class="primary-nav" aria-label="Основная навигация">
+        <a href="#flagships" data-i18n="nav.flagships">Главное</a>
+        <a href="#lumina-live" data-i18n="nav.lumina">Lumina</a>
+        <a href="#archive" data-i18n="nav.archive">Проекты</a>
+        <a href="#beatsaber" data-i18n="nav.beatsaber">Beat Saber</a>
+        <a href="#stack" data-i18n="nav.stack">Стек</a>
+        <a href="#contacts" data-i18n="nav.contacts">Ссылки</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          id="cmd-open-btn"
+          type="button"
+          class="control-btn cmd-header-btn"
+          aria-label="Открыть командную палитру (Ctrl+K)"
+        >
+          <span data-i18n="controls.cmdOpen">Команды</span>
+          <kbd class="kbd-hint" aria-hidden="true">Ctrl+K</kbd>
+        </button>
+        <button
+          id="lang-toggle"
+          type="button"
+          class="control-btn"
+          aria-label="Переключить язык на английский"
+        >
+          EN
+        </button>
+        <button
+          id="theme-toggle"
+          type="button"
+          class="control-btn theme-btn"
+          aria-pressed="false"
+          aria-label="Светлая тема"
+        >
+          <svg class="theme-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="10" cy="10" r="4"></circle>
+            <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4"></path>
+          </svg>
+          <span id="theme-toggle-text" class="theme-btn-text">Светлая</span>
+        </button>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="control-btn mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <span id="mobile-menu-label" data-i18n="controls.menuOpen">Меню</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Мобильная навигация" hidden>
+      <div class="container mobile-nav-list">
+        <a href="#flagships" data-i18n="nav.flagships">Главное</a>
+        <a href="#lumina-live" data-i18n="nav.lumina">Lumina</a>
+        <a href="#archive" data-i18n="nav.archive">Проекты</a>
+        <a href="#beatsaber" data-i18n="nav.beatsaber">Beat Saber</a>
+        <a href="#stack" data-i18n="nav.stack">Стек</a>
+        <a href="#contacts" data-i18n="nav.contacts">Ссылки</a>
+        <button id="mobile-cmd-open-btn" type="button" class="mobile-cmd-btn">
+          <span data-i18n="controls.cmdOpen">Команды</span>
+          <kbd class="kbd-hint" aria-hidden="true">Ctrl+K</kbd>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">patsanmck</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Играю в Beat Saber, делаю оверлеи и моды для турниров, в свободное время ковыряю небольшие проекты на Python, C++, TypeScript и C#. I use Arch btw.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#flagships" data-i18n="hero.ctaProjects">Смотреть проекты</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/PatsanMCK"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="hero.ctaGithub"
+            >
+              Открыть GitHub
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-frame-col" aria-label="Профиль и рейтинг ScoreSaber">
+          <div class="portrait-stage bracketed">
+            <img
+              src="assets/avatar.jpg"
+              alt="Аватар patsanmck"
+              width="640"
+              height="640"
+              fetchpriority="high"
+              decoding="async"
+              class="portrait-img"
+              id="hero-avatar"
+            />
+          </div>
+
+          <a
+            class="hero-telemetry"
+            href="https://scoresaber.com/u/76561199105171243"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="telemetry-cell">
+              <span class="telemetry-label" data-i18n="hero.rankGlobalLabel">Мировой ранг</span>
+              <span class="telemetry-value" id="hero-global-rank">#456</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label" data-i18n="hero.rankCountryLabel">Ранг в России (RU)</span>
+              <span class="telemetry-value" id="hero-country-rank">#11</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label" data-i18n="hero.ppLabel">Очки PP</span>
+              <span class="telemetry-value telemetry-pp" id="hero-pp">13 940 pp</span>
+            </div>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="flagships" class="section flagships-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="flagships.heading">Главные проекты</h2>
+          <p class="section-intro" data-i18n="flagships.intro">
+            Две вещи, на которые ушло больше всего времени: школьный проект с нейросетью по реплеям Beat Saber и оверлей для турнира Beat Saber Saba Cup.
+          </p>
+        </div>
+
+        <article class="flagship-block flagship-swing">
+          <div class="flagship-narrative">
+            <p class="meta-line" data-i18n="flagships.swing.tag">Школьный проект / PyTorch</p>
+            <h3 class="flagship-title" data-i18n="flagships.swing.title">SwingID</h3>
+            <p class="flagship-subtitle" data-i18n="flagships.swing.subtitle">
+              Определение игрока Beat Saber по движениям рук и шлема в .tarf реплеях
+            </p>
+            <p class="flagship-body" data-i18n="flagships.swing.body">
+              Простая 1D ResNet (60 кинематических каналов, 869 777 параметров) пытается отличить реплеи целевого игрока от чужих только по 6DoF-траекториям. Никнеймы, очки, модификаторы, время, fps и сами карты в модель не попадают.
+            </p>
+            <div class="flagship-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-open-project="swingid"
+                data-i18n="flagships.swing.openSpecs"
+              >
+                Подробнее о SwingID
+              </button>
+            </div>
+          </div>
+
+          <div class="flagship-evidence bracketed">
+            <div class="table-scroll" tabindex="0" aria-label="Сравнение моделей SwingID на отложенной выборке">
+              <table class="data-table">
+                <caption data-i18n="flagships.swing.caption">
+                  Проверка на 2 500 новых реплеях (125 игр целевого игрока на 111 новых картах и 2 375 чужих игр).
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="flagships.swing.colModel">Модель</th>
+                    <th scope="col" data-i18n="flagships.swing.colFound">Найдено (из 125)</th>
+                    <th scope="col" data-i18n="flagships.swing.colFpr">Ложные тревоги</th>
+                    <th scope="col" data-i18n="flagships.swing.colPrAuc">PR-AUC</th>
+                    <th scope="col" data-i18n="flagships.swing.colEer">EER</th>
+                  </tr>
+                </thead>
+                <tbody id="swing-benchmark-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article id="bssc-showcase" class="flagship-block flagship-bssc">
+          <div class="flagship-evidence bracketed bssc-desk">
+            <div class="bssc-desk-bar">
+              <span class="panel-heading" data-i18n="flagships.bssc.stageLabel">Предпросмотр сцены (16:9)</span>
+              <div class="transition-picker" role="group" aria-label="Тип перехода BSSC">
+                <span class="transition-label" data-i18n="flagships.bssc.transitionLabel">Переход:</span>
+                <button type="button" class="mini-btn" id="bssc-tr-shutter" aria-pressed="true">Shutter Wipe</button>
+                <button type="button" class="mini-btn" id="bssc-tr-stinger" aria-pressed="false">Saba Stinger</button>
+              </div>
+            </div>
+
+            <div class="bssc-stage" id="bssc-stage" aria-live="polite">
+              <div class="bssc-stage-content" id="bssc-stage-content"></div>
+              <div class="bssc-wipe-layer" id="bssc-wipe-layer" aria-hidden="true">
+                <div class="bssc-blade bssc-blade-top"></div>
+                <div class="bssc-blade bssc-blade-bottom"></div>
+              </div>
+            </div>
+
+            <div class="bssc-scene-tabs" role="tablist" aria-label="Сцены эфира BSSC" id="bssc-scene-tabs"></div>
+          </div>
+
+          <div class="flagship-narrative">
+            <p class="meta-line" data-i18n="flagships.bssc.tag">Beat Saber Saba Cup</p>
+            <h3 class="flagship-title" data-i18n="flagships.bssc.title">BSSC Overlay и графика</h3>
+            <p class="flagship-subtitle" data-i18n="flagships.bssc.subtitle">
+              Оверлей 1920x1080, пульт для эфира, анимированный фон и бейджи
+            </p>
+            <p class="flagship-body" data-i18n="flagships.bssc.body">
+              Основной оверлей на SvelteKit 5 + TypeScript с синхронизацией по WebSocket (126 коммитов), плюс отдельный зацикленный фон с экспортом через FFmpeg и набор турнирных бейджей. Ниже можно пощёлкать сцены и посмотреть, как работает переключение.
+            </p>
+            <div class="flagship-actions">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/PatsanMCK/bssc-overlay"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="flagships.bssc.repoCta"
+              >
+                Репозиторий bssc-overlay
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-open-project="bssc-suite"
+                data-i18n="flagships.bssc.openSpecs"
+              >
+                Подробнее о BSSC
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="lumina-live" class="section lumina-section">
+      <div class="container lumina-grid">
+        <div class="lumina-copy">
+          <p class="meta-line">C++17 SDF -> WebGL2</p>
+          <h2 class="section-title" data-i18n="lumina.heading">Lumina в браузере</h2>
+          <p class="section-intro" data-i18n="lumina.intro">
+            Порт моего терминального C++17 SDF-реймарчера на WebGL2. В терминале он рисует 24-bit полублоками, а здесь крутится прямо в канвасе: можно покрутить камеру мышью или переключить сцену.
+          </p>
+
+          <div class="lumina-controls">
+            <div class="lumina-scene-switch" role="group" aria-label="Выбор сцены Lumina">
+              <button type="button" class="btn btn-primary" id="lumina-scene-0" aria-pressed="true" data-i18n="lumina.sceneOrbit">
+                Chrome Orbit
+              </button>
+              <button type="button" class="btn btn-secondary" id="lumina-scene-1" aria-pressed="false" data-i18n="lumina.sceneBulb">
+                Mandelbulb 8
+              </button>
+            </div>
+
+            <div class="lumina-playback">
+              <button type="button" class="btn btn-secondary" id="lumina-play-toggle" aria-pressed="true" data-i18n="lumina.pause">
+                Пауза
+              </button>
+              <button type="button" class="btn btn-secondary" id="lumina-reset-cam" data-i18n="lumina.resetCam">
+                Сбросить камеру
+              </button>
+              <button type="button" class="btn btn-secondary" data-open-project="lumina" data-i18n="lumina.openSpecs">
+                Подробнее о Lumina
+              </button>
+            </div>
+          </div>
+
+          <p class="lumina-hint" data-i18n="lumina.dragHint">
+            Потяни по канвасу мышью или пальцем, чтобы повернуть камеру.
+          </p>
+          <p class="lumina-status" id="lumina-status" aria-live="polite"></p>
+        </div>
+
+        <div class="lumina-viewport bracketed">
+          <canvas
+            id="lumina-canvas"
+            class="lumina-canvas"
+            width="640"
+            height="400"
+            aria-label="Интерактивный WebGL2 рендер Lumina SDF"
+          ></canvas>
+          <div id="lumina-fallback" class="lumina-fallback" hidden>
+            <p data-i18n="lumina.statusUnsupported">
+              WebGL2 недоступен в этом браузере. Исходник работает в терминале на C++17 (~/Projects/lumina).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive" class="section archive-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="archive.heading">Все проекты</h2>
+          <p class="section-intro" data-i18n="archive.intro">
+            Список проектов и вкладов: можно отфильтровать по теме или найти по языку.
+          </p>
+        </div>
+
+        <div class="archive-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Категории проектов" id="category-tabs"></div>
+
+          <div class="search-field">
+            <label for="project-search" data-i18n="archive.searchLabel">Поиск по проектам и языкам</label>
+            <input
+              id="project-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Например: C++17, Python, Beat Saber..."
+            />
+          </div>
+        </div>
+
+        <p class="archive-count" id="archive-count" aria-live="polite"></p>
+
+        <ul class="project-directory" id="project-directory"></ul>
+
+        <div class="empty-state" id="archive-empty" hidden>
+          <h3 class="empty-title" data-i18n="archive.emptyTitle">Ничего не нашлось</h3>
+          <p class="empty-body" data-i18n="archive.emptyBody">
+            Попробуй сократить запрос или выбрать категорию «Все».
+          </p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn" data-i18n="archive.resetFilters">
+            Сбросить фильтры
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="beatsaber" class="section beatsaber-section">
+      <div class="container">
+        <div class="beatsaber-header">
+          <div>
+            <h2 class="section-title" data-i18n="beatsaber.heading">Beat Saber и ScoreSaber</h2>
+            <p class="section-intro" data-i18n="beatsaber.intro">
+              Данные из локальных файлов scoresaber.json и scoresaber-top.json (автоматически обновляются через GitHub Actions при деплое на GitHub Pages).
+            </p>
+          </div>
+          <div class="beatsaber-actions">
+            <button type="button" class="btn btn-secondary" id="refresh-scoresaber-btn" data-i18n="beatsaber.refreshBtn">
+              Обновить данные
+            </button>
+            <a
+              class="btn btn-primary"
+              href="https://scoresaber.com/u/76561199105171243"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="hero.openProfile"
+            >
+              Профиль ScoreSaber
+            </a>
+          </div>
+        </div>
+
+        <div class="sync-banner" id="scoresaber-status" role="status" aria-live="polite">
+          <span id="scoresaber-status-text"></span>
+          <button type="button" class="inline-retry-btn" id="scoresaber-retry-btn" hidden data-i18n="beatsaber.retryBtn">
+            Повторить
+          </button>
+        </div>
+
+        <dl class="metrics-strip" id="scoresaber-metrics"></dl>
+
+        <div class="top-scores-block">
+          <h3 class="top-scores-heading" data-i18n="beatsaber.topHeading">Топ-5 скоров на ScoreSaber</h3>
+          <ol class="top-scores-list" id="scoresaber-top-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section stack-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="stack.heading">Чем пользуюсь</h2>
+          <p class="section-intro" data-i18n="stack.intro">
+            Языки, библиотеки и окружение из проектов выше.
+          </p>
+        </div>
+        <div class="stack-ledger" id="stack-ledger"></div>
+      </div>
+    </section>
+
+    <section id="thanks" class="section thanks-section" aria-labelledby="thanks-heading">
+      <div class="container">
+        <div class="thanks-card">
+          <div class="portrait-stage thanks-portrait bracketed">
+            <img
+              src="assets/wasas387.jpg"
+              alt="Аватар wasas387"
+              width="539"
+              height="539"
+              loading="lazy"
+              decoding="async"
+              class="portrait-img"
+              id="thanks-avatar"
+            />
+          </div>
+
+          <div class="thanks-copy">
+            <p class="meta-line" data-i18n="thanks.label">Отдельное спасибо</p>
+            <h2 class="thanks-name" id="thanks-heading">wasas387</h2>
+            <p class="thanks-note" data-i18n="thanks.note">
+              Друг, который помог поддержать мою работу и проекты. Спасибо.
+            </p>
+            <p class="thanks-ps" data-i18n="thanks.shyyluna">
+              И нет, я про тебя не забыл, ShyyLuna. Тебе тоже спасибо.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-primary">
+        <h2 class="footer-title" data-i18n="footer.heading">Ссылки</h2>
+        <nav class="social-links" aria-label="Публичные ссылки">
+          <a href="https://github.com/PatsanMCK" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://scoresaber.com/u/76561199105171243" target="_blank" rel="noopener noreferrer">ScoreSaber</a>
+          <a href="https://t.me/PatsanMCK" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://x.com/PatsanMCK" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://youtube.com/@PatsanMCK" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </nav>
+      </div>
+
+      <div class="footer-meta">
+        <p class="footer-note" data-i18n="footer.note">
+          Личная страница patsanmck. Закрытые и служебные репозитории сюда не добавлял.
+        </p>
+        <p class="footer-signature">patsanmck / RU</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-top">
+        <div>
+          <p class="meta-line" id="dialog-domain"></p>
+          <h2 class="dialog-title" id="dialog-title"></h2>
+        </div>
+        <button type="button" class="control-btn" id="dialog-close-btn" data-i18n="dialog.close">Закрыть</button>
+      </div>
+
+      <p class="dialog-summary" id="dialog-summary"></p>
+
+      <div class="dialog-section">
+        <h3 class="dialog-subheading" data-i18n="dialog.highlightsLabel">Что сделано</h3>
+        <ul class="dialog-list" id="dialog-highlights"></ul>
+      </div>
+
+      <div class="dialog-section">
+        <h3 class="dialog-subheading" data-i18n="dialog.stackLabel">Стек</h3>
+        <ul class="tag-list" id="dialog-stack"></ul>
+      </div>
+
+      <div class="dialog-footer">
+        <p class="dialog-source">
+          <span data-i18n="dialog.sourceLabel">Папка</span>:
+          <code id="dialog-source-path"></code>
+        </p>
+        <a
+          id="dialog-repo-link"
+          class="btn btn-primary"
+          href="https://github.com/PatsanMCK"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+          data-i18n="dialog.repoLink"
+        >
+          Открыть на GitHub
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="cmd-dialog" class="project-dialog cmd-dialog" aria-labelledby="cmd-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-top">
+        <h2 class="dialog-title" id="cmd-dialog-title" data-i18n="cmd.title">Командная палитра</h2>
+        <button type="button" class="control-btn" id="cmd-close-btn" data-i18n="dialog.close">Закрыть</button>
+      </div>
+
+      <div class="cmd-input-wrap">
+        <label for="cmd-input" data-i18n="cmd.label">Введите команду или название проекта</label>
+        <input
+          id="cmd-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Поиск: lumina, bssc, python, тема, язык..."
         />
       </div>
 
-      <!-- Right Content Column -->
-      <div class="right-column">
-        <h1 class="title">yo, i’m patsanmck</h1>
+      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Список команд"></ul>
 
-        <!-- ScoreSaber Profile Link + Live API Ranks -->
-        <a 
-          id="scoresaber-card"
-          href="https://scoresaber.com/u/76561199105171243" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="ranks-box" 
-          title="View ScoreSaber Profile"
-        >
-          <img 
-            src="https://scoresaber.com/scoresaber.svg" 
-            alt="ScoreSaber" 
-            class="scoresaber-logo" 
-          />
+      <p id="cmd-empty" class="cmd-empty" hidden data-i18n="cmd.empty">
+        Нет подходящих команд. Попробуйте: lumina, bssc, scoresaber, тема или язык.
+      </p>
 
-          <div class="ranks-list">
-            <div class="rank-item">
-              <span id="global-rank">#458</span>
-              <span class="badge-icon" title="Global Rank">🌎</span>
-            </div>
-            <div class="rank-item">
-              <span id="country-rank">#12</span>
-              <span class="badge-icon" title="Country Rank">
-                <svg viewBox="0 0 36 27" width="100%" height="78%" style="border-radius: 4px; overflow: hidden;">
-                  <rect width="36" height="9" y="0" fill="#ffffff"/>
-                  <rect width="36" height="9" y="9" fill="#0039a6"/>
-                  <rect width="36" height="9" y="18" fill="#d52b1e"/>
-                </svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Social Buttons (No "clickable ^" text needed!) -->
-        <div class="socials-row">
-          
-          <!-- Telegram -->
-          <a href="https://t.me/PatsanMCK" target="_blank" rel="noopener noreferrer" class="social-btn btn-tg" aria-label="Telegram" title="Telegram">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20.665 3.717L2.935 10.554C1.725 11.04 1.732 11.715 2.713 12.016L7.265 13.436L17.797 6.791C18.295 6.488 18.75 6.651 18.376 6.983L9.843 14.684H9.841L9.843 14.685L9.529 19.377C9.989 19.377 10.192 19.166 10.45 18.917L12.661 16.767L17.26 20.164C18.108 20.631 18.717 20.391 18.928 19.379L21.947 5.151C22.256 3.912 21.474 3.351 20.665 3.717Z" fill="#ffffff"/>
-            </svg>
-          </a>
-
-          <!-- X (Twitter) -->
-          <a href="https://x.com/PatsanMCK" target="_blank" rel="noopener noreferrer" class="social-btn btn-x" aria-label="X" title="X (Twitter)">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" fill="#ffffff"/>
-            </svg>
-          </a>
-
-          <!-- YouTube -->
-          <a href="https://youtube.com/@PatsanMCK" target="_blank" rel="noopener noreferrer" class="social-btn btn-yt" aria-label="YouTube" title="YouTube">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 5.14V19.14L19 12.14L8 5.14Z" fill="#ffffff"/>
-            </svg>
-          </a>
-
-        </div>
-
-      </div>
+      <p class="cmd-hint" data-i18n="cmd.hint">
+        Стрелки Вверх/Вниз для выбора, Enter для запуска, Esc чтобы закрыть.
+      </p>
     </div>
-  </main>
-  <!-- ScoreSaber Rank Loader (Powered by GitHub Actions) -->
-  <script>
-    (async function loadScoreSaberRanks() {
-      // Only fetch scoresaber.json when hosted on http/https (GitHub Pages)
-      if (!location.protocol.startsWith("http")) return;
-
-      try {
-        const response = await fetch(`./scoresaber.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!response.ok) return;
-        const data = await response.json();
-
-        if (data && typeof data.rank === "number") {
-          document.getElementById("global-rank").textContent = `#${data.rank.toLocaleString()}`;
-        }
-        if (data && typeof data.countryRank === "number") {
-          document.getElementById("country-rank").textContent = `#${data.countryRank.toLocaleString()}`;
-        }
-        if (data && data.pp) {
-          document.getElementById("scoresaber-card").title = 
-            `ScoreSaber: ${Number(data.pp).toLocaleString()}pp (Global #${data.rank} | ${data.country} #${data.countryRank})`;
-        }
-      } catch (e) {
-        // Silently use the ranks already baked into index.html by GitHub Actions
-      }
-    })();
-  </script>
+  </dialog>
 </body>
 </html>
